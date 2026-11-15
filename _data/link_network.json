@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-10-29",
+  "updated_at": "2026-11-15",
   "home": "laoyao.cn",
   "nodes": [
     {
@@ -119,6 +119,14 @@
       "name": "zyarena",
       "label": "zyarena",
       "url": "https://zycode.work/",
+      "kind": "site",
+      "collected": true
+    },
+    {
+      "id": "aaaaaaaj.com",
+      "name": "AJ",
+      "label": "AJ",
+      "url": "https://aaaaaaaj.com/",
       "kind": "site",
       "collected": true
     },
@@ -823,6 +831,50 @@
     {
       "source": "qiaomu.ai",
       "target": "youmind.com"
+    },
+    {
+      "source": "laoyao.cn",
+      "target": "aaaaaaaj.com"
+    },
+    {
+      "source": "aaaaaaaj.com",
+      "target": "ailianjinshu.com"
+    },
+    {
+      "source": "aaaaaaaj.com",
+      "target": "gaoyang.dev"
+    },
+    {
+      "source": "aaaaaaaj.com",
+      "target": "guizang.ai"
+    },
+    {
+      "source": "aaaaaaaj.com",
+      "target": "kojiyang.me"
+    },
+    {
+      "source": "aaaaaaaj.com",
+      "target": "laoyao.cn"
+    },
+    {
+      "source": "aaaaaaaj.com",
+      "target": "orangesai.com"
+    },
+    {
+      "source": "aaaaaaaj.com",
+      "target": "qiaomu.ai"
+    },
+    {
+      "source": "aaaaaaaj.com",
+      "target": "waytoagi.com"
+    },
+    {
+      "source": "aaaaaaaj.com",
+      "target": "xiaohu.ai"
+    },
+    {
+      "source": "aaaaaaaj.com",
+      "target": "yangpan.com"
     }
   ],
   "sources": [
@@ -913,6 +965,12 @@
     {
       "id": "zycode.work",
       "url": "https://zycode.work/",
+      "status": "ok",
+      "method": "首页链接快照"
+    },
+    {
+      "id": "aaaaaaaj.com",
+      "url": "https://aaaaaaaj.com/",
       "status": "ok",
       "method": "首页链接快照"
     }
