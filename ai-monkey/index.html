@@ -2,7 +2,7 @@
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>AI小猴七十二变</title>
 <style>
 :root{
@@ -350,6 +350,193 @@ h1,.t1{font-size:84px;font-weight:900;letter-spacing:4px;text-align:center;line-
 #fullscreenToggle[aria-pressed="true"] .fullscreen-exit{display:block}
 @media(prefers-reduced-motion:reduce){#fullscreenToggle{transition:none}}
 
+/* 手机端使用自然排版，触控区域独立于投影画布的缩放。 */
+#pageCount,.mobile-label,.mobile-break{display:none}
+button{touch-action:manipulation}
+button:disabled{cursor:default;opacity:.45}
+#nav:focus-within{opacity:1}
+@media(max-width:700px),(max-width:1100px) and (hover:none) and (pointer:coarse){
+  :root{--mobile-gap:22px;--mobile-nav:74px;--mobile-edge:18px}
+  html,body{overflow:hidden;overscroll-behavior:none}
+  body{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+  #stage{left:0;top:0;width:100%;height:calc(var(--app-height,100dvh) - var(--mobile-nav) - env(safe-area-inset-bottom));transform:none!important;border-radius:0}
+  .slide{padding:76px max(var(--mobile-edge),env(safe-area-inset-right)) 32px max(var(--mobile-edge),env(safe-area-inset-left));gap:var(--mobile-gap);justify-content:flex-start;overflow-y:auto;overflow-x:hidden;overscroll-behavior-y:contain;touch-action:pan-y;transition:opacity .2s,visibility .2s;transform:none;scroll-padding:20px}
+  .slide>*{flex-shrink:0;max-width:100%;min-width:0}
+  .slide.active .in,.slide.active .slideL,.slide.active .slideR{animation:mobileIn .25s ease both;animation-delay:0s}
+  @keyframes mobileIn{from{opacity:0}to{opacity:1}}
+  [data-step]:not(.shown){display:none}
+  [data-step].shown{transform:none;transition:opacity .2s}
+  .slide h1,.slide .t1,.slide .cover-title{font-size:clamp(28px,7vw,40px)!important;line-height:1.4;letter-spacing:1px}
+  .slide .t2{font-size:25px;line-height:1.5}
+  .slide .t3{font-size:20px;line-height:1.6}
+  .slide .t3 span[style],.slide .t3 b[style]{font-size:inherit!important}
+  .slide>.row,.painter,.storyBox,.eyeBox,.train,.mystery{width:100%;flex-direction:column;gap:var(--mobile-gap)!important;margin:0!important}
+  .slide>.row>div{max-width:100%;min-width:0}
+  .slide>.row>div[style*="flex-direction"]{gap:var(--mobile-gap)!important;width:100%}
+  .row{flex-wrap:wrap;gap:12px!important}
+  .slide svg[width]{max-width:100%;height:auto;max-height:260px}
+  .slide .tag,.slide .demo{position:static;align-self:center;font-size:15px;padding:7px 15px;border-width:2px;box-shadow:none;animation:none}
+  .slide .tag{margin-top:0}
+  .slide .demo{display:none}
+  .slide .pill{font-size:21px!important;padding:14px 18px!important;margin:0!important;border-radius:24px;line-height:1.55;text-align:center}
+  .slide .btn{min-height:48px;min-width:48px;max-width:100%;padding:12px 20px!important;font-size:20px!important;line-height:1.35;border-radius:24px;animation:none}
+  .slide .btn:active,.slide .chip:active,.sc:active,.hw:active{transform:translateY(2px)}
+  .slide .chip{min-height:44px;font-size:16px;padding:9px 12px;border-width:2px;line-height:1.4;white-space:normal;animation:none;transition:background .15s,border-color .15s}
+  .slide .chip.on{transform:none}
+  .slide .caption,.slide .feedback{font-size:20px;line-height:1.6;min-height:32px;margin-top:12px}
+  #road,#dots,#flyer,.bgcloud,.sparkle,.shoot{display:none}
+  .night-title{margin:0}
+  .stars{overflow:hidden}
+  .mobile-break{display:block}
+  .portal,.portal.big{width:220px;height:220px;margin:10px 0}
+  .portal .ring2{inset:18px}
+  .silh{width:138px;height:166px}
+  .qm{font-size:64px;right:12px;top:8px}
+  .clues{gap:14px;width:100%}
+  .clue{font-size:20px;padding:16px;border-width:2px;border-radius:20px}
+  .prep{position:static;align-self:center;min-height:44px;font-size:16px;padding:12px 18px;margin-top:8px}
+  .prepSt{position:static;font-size:15px;line-height:1.6;text-align:center}
+  .prepSt:empty{display:none}
+  .summon{position:relative;inset:auto;width:100%;padding:0;gap:22px}
+  .energy{width:100%;height:40px}
+  .energy span{font-size:20px}
+  .sumHint{font-size:16px;line-height:1.7;text-align:center}
+  .finale{flex-direction:column;justify-content:flex-start;padding:76px 22px 28px;gap:24px;overflow-y:auto}
+  .done .summon{display:none}
+  .rays{inset:0;width:auto;height:auto;margin:0;animation:none}
+  .conf{width:8px!important;height:14px!important}
+  .finTitle{text-align:center}
+  .finTitle .t3{text-align:center!important;margin-top:16px!important}
+  .finMonkey svg{width:250px!important;max-height:290px!important}
+  .mirror{width:100%;height:auto;aspect-ratio:4/3;margin-top:4px;border-radius:20px;box-shadow:0 0 0 4px rgba(255,255,255,.15)}
+  .mview>svg{padding:14px}
+  .mlabel{top:12px;font-size:17px;line-height:1.5;padding:8px 12px;max-width:94%;white-space:normal;text-align:center;width:max-content}
+  .camMsg{bottom:12px;font-size:13px;padding:6px 10px;max-width:94%;white-space:normal;text-align:center;width:max-content}
+  .mhint{font-size:16px;line-height:1.7;margin:0;text-align:center}
+  .freezeStamp{font-size:110px}
+  .morph{width:220px;height:220px}
+  .morph .emo{font-size:110px}
+  .morph .lab{font-size:28px}
+  .slide [data-say="hello"]{font-size:88px!important}
+  .sortGrid{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:none;gap:18px;width:100%;margin-top:0}
+  .sc{min-height:128px;border-width:3px;border-radius:20px;padding:14px 6px;gap:6px}
+  .sc .emo{font-size:48px}
+  .sc .nm{font-size:18px}
+  .sc .ans{font-size:14px;padding:5px 10px;right:0;top:-10px}
+  .sc.big{grid-column:1 / -1;grid-row:auto;border-width:3px;flex-direction:row;gap:20px;min-height:120px}
+  .sc.big svg{width:75px;height:90px}
+  .study{width:100%;height:240px;overflow:hidden}
+  .study svg{position:relative!important;left:auto!important;top:auto!important;width:180px;height:216px;margin:12px auto;display:block}
+  .book{left:50%;top:35%}
+  .counter{font-size:20px;padding:14px 16px;max-width:100%;text-align:center}
+  .counter b{font-size:26px;overflow-wrap:anywhere}
+  .learnBox,.testBox{width:100%;padding:18px 14px;border-radius:22px;gap:16px}
+  .lbT{font-size:18px;line-height:1.6}
+  .exRow{padding:12px 8px;gap:8px;justify-content:space-between}
+  .exRow .lb{font-size:15px;padding:8px}
+  .exRow .e{font-size:30px}
+  .testCard{width:110px;height:110px;font-size:72px;border-width:4px;border-radius:22px}
+  .tfb{font-size:18px;min-height:32px}
+  .cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;width:100%}
+  .card{width:auto;height:auto;min-height:190px;padding:18px 8px;border-width:3px;border-radius:24px;gap:10px}
+  .card .emo{font-size:56px}
+  .card .nm{font-size:22px}
+  .card .ds{font-size:16px;line-height:1.6}
+  .picker{width:100%;gap:16px}
+  .prow{gap:8px;flex-wrap:wrap}
+  .prow .k{width:100%;font-size:17px}
+  .painter>div,.storyBox>div,.eyeSide{width:100%;min-width:0;max-width:100%}
+  .picker>div:last-child{margin-top:4px!important;text-align:center}
+  .canvasWrap,.storyScene{width:100%;height:auto;aspect-ratio:16/9;border-radius:16px}
+  .canvasWrap{box-shadow:0 0 0 5px #c98a3c,0 0 0 8px #8a5520;margin:8px 0}
+  .canvasWrap .blank{font-size:18px}
+  .storyScene{container-type:inline-size}
+  .dove{width:20.83%;left:0;top:0;translate:var(--dove-x,45.83cqw) var(--dove-y,5.56cqw);transform:none!important}
+  .storyText{width:100%;min-height:150px;padding:20px;font-size:20px;line-height:1.8;border-radius:20px}
+  .caret{height:23px;width:2px}
+  .senses{width:100%;margin:0;gap:16px}
+  .sHead,.sRow{grid-template-columns:minmax(0,1fr) 30px minmax(0,1fr)}
+  .sHead{font-size:17px}
+  .sx{font-size:17px;gap:6px;padding:14px 8px;border-radius:16px;justify-content:center;flex-wrap:wrap}
+  .sx span{font-size:28px}
+  .arrow{height:5px;margin:0 10px 0 4px;animation:none}
+  .arrow::after{right:-12px;top:-6px;border-width:8px;border-left-width:10px}
+  .scanArea{width:min(100%,300px);height:auto;aspect-ratio:1;border-radius:24px}
+  .scanArea svg{width:74%;height:auto;display:block;margin:auto}
+  #scanObj{display:grid;place-items:center;width:100%;height:100%}
+  .scanLine{height:5px}
+  .scanning .scanLine{animation-name:mobileScan}
+  @keyframes mobileScan{0%,100%{top:0;opacity:1}50%{top:95%}}
+  .corners{inset:25px}
+  .eyeSide{gap:18px}
+  .eyeSide .row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px!important}
+  .eyeSide .chip{padding:8px 4px;font-size:14px;min-width:0}
+  .eyeSide .btn{align-self:stretch!important}
+  .result{font-size:19px;min-height:110px;padding:18px 20px;border-radius:20px}
+  .result b{font-size:28px}
+  .bugCount{position:static;align-self:center;font-size:18px;padding:8px 16px;box-shadow:none}
+  .bugWrap{width:100%;height:auto;aspect-ratio:16/9;margin-top:0;border-radius:16px;box-shadow:0 0 0 5px #fff}
+  .toast{font-size:26px;padding:18px 24px;border-radius:24px;max-width:94%}
+  .quiz{width:100%;gap:14px;margin:0;flex-direction:row}
+  .quiz>svg{width:64px!important;max-height:78px!important;flex-shrink:0}
+  .bubble{width:auto;flex:1;min-height:110px;padding:20px 18px;font-size:26px;border-radius:24px}
+  .bubble::before{display:none}
+  .qbtns{width:100%;flex-wrap:wrap;gap:16px;margin-top:0;justify-content:center}
+  .qbtns .btn{flex:1;white-space:nowrap}
+  #qNext{flex-basis:100%}
+  .ring{width:240px;height:240px}
+  .slide .ring+svg{left:56px!important;top:46px!important;width:128px!important;height:154px!important}
+  .rules{width:100%;gap:20px}
+  .rule{width:100%;padding:16px 12px;gap:10px;border-radius:22px;flex-wrap:wrap}
+  .rule .num{width:40px;height:40px;font-size:24px}
+  .rule .emo{font-size:32px}
+  .rule .tx{font-size:20px;flex-basis:100%;line-height:1.7}
+  .recap{width:100%;grid-template-columns:1fr;gap:18px;margin-top:0}
+  .rc{width:100%;padding:16px 20px;border-radius:22px}
+  .rc .emo{font-size:46px}
+  .rc .a{font-size:22px}
+  .rc .b{font-size:17px;line-height:1.7}
+  .hwGrid{width:100%;grid-template-columns:1fr;gap:20px;margin-top:0}
+  .hw{width:100%;padding:20px 16px;gap:14px;border-radius:22px}
+  .hw .emo{font-size:42px}
+  .hw .a{font-size:21px}
+  .hw .b{font-size:16px;line-height:1.7}
+  .stamp{font-size:18px;padding:4px 10px;border-width:3px;right:10px;top:8px;transform:scale(0) rotate(-15deg)}
+  .tips{width:100%;padding:16px;font-size:16px;border-width:2px;border-radius:20px;margin-top:0}
+  #nav{left:0;right:0;bottom:0;opacity:1;display:grid;grid-template-columns:1fr 52px 1.35fr;gap:8px;height:calc(var(--mobile-nav) + env(safe-area-inset-bottom));padding:10px max(12px,env(safe-area-inset-right)) calc(16px + env(safe-area-inset-bottom)) max(12px,env(safe-area-inset-left));background:#1d2a4a;border-top:1px solid rgba(255,255,255,.16)}
+  #nav #bPrev,#nav #bNext{min-height:48px;font-size:17px;padding:10px 12px;border-radius:24px;background:#fff8ec;color:var(--ink);white-space:nowrap}
+  #nav #bPrev{grid-column:1;grid-row:1}
+  #nav #bNext{grid-column:3;grid-row:1;background:var(--gold);color:#503400}
+  #nav button:active{transform:translateY(2px)}
+  #nav #bFull,.desktop-label{display:none}
+  .mobile-label{display:inline}
+  #pageCount{display:grid;place-items:center;grid-column:2;grid-row:1;color:#fff;font-size:15px;font-weight:700;font-variant-numeric:tabular-nums}
+  #nav #bNotes,#nav #bSound{position:fixed;top:max(12px,env(safe-area-inset-top));width:44px;height:44px;min-height:44px;padding:0;display:grid;place-items:center;border-radius:14px;background:#fff8ec;color:var(--ink);font-size:20px}
+  #nav #bNotes{left:max(12px,env(safe-area-inset-left))}
+  #nav #bSound{left:calc(max(12px,env(safe-area-inset-left)) + 52px)}
+  #bNotes .control-label,#bSound .control-label{display:none}
+  #notes{top:68px;bottom:calc(var(--mobile-nav) + env(safe-area-inset-bottom) + 12px);left:max(12px,env(safe-area-inset-left));right:max(12px,env(safe-area-inset-right));font-size:17px;line-height:1.8;padding:20px;overflow-y:auto;border-radius:20px}
+  #fullscreenToggle .fullscreen-surface{width:44px;height:44px;border-radius:14px}
+  #fullscreenToggle[hidden]{display:none}
+  @media(orientation:landscape){
+    .slide{padding-top:16px;gap:16px}
+    .slide .tag{display:none}
+    .slide>h1,.slide>.t1,.slide>.t2{padding-inline:100px}
+    .slide .t1,.slide h1{font-size:32px!important}
+    .painter,.eyeBox,.storyBox,.train,.mystery{flex-direction:row;align-items:flex-start}
+    .painter>div,.storyBox>div,.train>div,.eyeSide,.mystery>div{width:calc((100% - var(--mobile-gap))/2)}
+    .scanArea{width:min(42%,300px)}
+    .mystery .portal{width:220px;flex:none;margin:0 auto}
+    .mystery .clues{flex:1}
+    .mirror{width:min(100%,560px)}
+    .sortGrid{grid-template-columns:repeat(4,minmax(0,1fr))}
+    .sc.big{grid-column:auto}
+    .cards{grid-template-columns:repeat(4,minmax(0,1fr))}
+    .recap,.hwGrid{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .finale{flex-direction:row;align-items:center;justify-content:center}
+  }
+}
+
 </style>
 </head>
 <body>
@@ -500,7 +687,7 @@ h1,.t1{font-size:84px;font-weight:900;letter-spacing:4px;text-align:center;line-
   <section class="slide s-night" data-notes="【课前等候页】入场时停在这页。课前先点左下角「课前检查」，允许麦克风和摄像头（只在这台电脑上用，不录、不传）。&#10;0:00–1:00 关灯效果更好。压低声音：「今天，有一位神秘嘉宾要来我们班……它是谁呢？」&#10;按 → 出一条线索，每条都让孩子猜一猜。猜出「孙悟空/小猴子」后说：「它就在电脑里，我们要一起把它叫出来！」">
     <div class="stars"></div>
     <i class="shoot" style="top:110px;left:1000px"></i><i class="shoot" style="top:40px;left:1450px;animation-delay:3s"></i>
-    <div class="t1 night-title in">今天，有一位 <span class="glow">神秘嘉宾</span> 要来……</div>
+    <div class="t1 night-title in">今天，有一位<br class="mobile-break"> <span class="glow">神秘嘉宾</span> 要来……</div>
     <div class="mystery">
       <div class="portal in" style="--d:.3s"><div class="ring1"></div><div class="ring2"></div><svg class="silh" viewBox="0 0 200 240"><use href="#ch-monkey" filter="url(#silF)"/><g class="blink"><circle cx="82" cy="86" r="8" fill="#fff"/><circle cx="118" cy="86" r="8" fill="#fff"/></g></svg><div class="qm">?</div></div>
       <div class="clues">
@@ -519,7 +706,7 @@ h1,.t1{font-size:84px;font-weight:900;letter-spacing:4px;text-align:center;line-
       <div class="t2 in">一起大声喊：<span class="glow">“AI小猴，快出来！”</span></div>
       <div class="meter" id="micBars"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
       <div class="energy"><div class="efill"></div><span id="epct">0%</span></div>
-      <div class="sumHint">声音越大，能量越多！（老师也可以按 → 帮小猴充能）</div>
+      <div class="sumHint">声音越大，能量越多！<span class="desktop-label">老师也可以按 → 帮小猴充能</span><span class="mobile-label">也可以点下方按钮充能</span></div>
       <div class="portal big"><div class="ring1"></div><div class="ring2"></div><svg class="silh" viewBox="0 0 200 240"><use href="#ch-monkey" filter="url(#silF)"/><g class="blink"><circle cx="82" cy="86" r="8" fill="#fff"/><circle cx="118" cy="86" r="8" fill="#fff"/></g></svg></div>
     </div>
     <div class="finale">
@@ -546,7 +733,7 @@ h1,.t1{font-size:84px;font-weight:900;letter-spacing:4px;text-align:center;line-
       <div class="mlabel" id="mlabel">👀 魔法镜子里是谁？</div>
       <div class="camMsg" id="camMsg">没有摄像头，先请小猴来照镜子 🐒</div>
     </div>
-    <div class="mhint">🎤 一起喊「变！」或按 → 换下一种魔法 · <span id="mstep">1/6</span></div>
+    <div class="mhint">🎤 一起喊「变！」<span class="desktop-label">或按 → 换下一种魔法</span><span class="mobile-label">或点下方「变！」</span> · <span id="mstep">1/6</span></div>
   </section>
 
   <!-- 2 七十二变 -->
@@ -856,7 +1043,14 @@ h1,.t1{font-size:84px;font-weight:900;letter-spacing:4px;text-align:center;line-
   <div id="flyer"><svg viewBox="0 0 260 300"><use href="#ch-monkey" x="30" y="0" width="200" height="240"/><use href="#jindou" x="0" y="196" width="260" height="110"/></svg></div>
 </div>
 
-<div id="nav"><button id="bPrev">◀ 上一页</button><button id="bNext">下一页 ▶</button><button id="bFull">⛶ 全屏 (F)</button><button id="bNotes">📝 讲稿 (N)</button><button id="bSound">🔊 声音 (M)</button></div>
+<nav id="nav" aria-label="课件翻页">
+  <button id="bPrev" type="button"><span class="desktop-label">◀ 上一页</span><span class="mobile-label">上一页</span></button>
+  <span id="pageCount" role="status" aria-live="polite"></span>
+  <button id="bNext" type="button"><span class="desktop-label">下一页 ▶</span><span class="mobile-label">下一步 →</span></button>
+  <button id="bFull" type="button">⛶ 全屏 (F)</button>
+  <button id="bNotes" type="button" aria-label="显示讲稿" aria-pressed="false"><span aria-hidden="true">📝</span><span class="control-label"> 讲稿 (N)</span></button>
+  <button id="bSound" type="button" aria-label="关闭声音" aria-pressed="true"><span class="control-icon" aria-hidden="true">🔊</span><span class="control-label"> 声音 (M)</span></button>
+</nav>
 <div id="notes"></div>
 <button id="fullscreenToggle" type="button" aria-label="进入全屏" aria-pressed="false" title="进入全屏（F）">
   <span class="fullscreen-surface" aria-hidden="true"><svg viewBox="0 0 24 24"><path class="fullscreen-enter" d="M8 3H3v5m13-5h5v5M3 16v5h5m13-5v5h-5"/><path class="fullscreen-exit" d="M3 8h5V3m13 5h-5V3M8 21v-5H3m13 5v-5h5"/></svg></span>
@@ -866,12 +1060,23 @@ h1,.t1{font-size:84px;font-weight:900;letter-spacing:4px;text-align:center;line-
 <script>
 (()=>{
 const stage=document.getElementById('stage');
+const compact=matchMedia('(max-width:700px),(max-width:1100px) and (hover:none) and (pointer:coarse)');
+const bPrev=document.getElementById('bPrev'),bNext=document.getElementById('bNext'),bFull=document.getElementById('bFull'),bNotes=document.getElementById('bNotes'),bSound=document.getElementById('bSound');
 const slides=[...document.querySelectorAll('.slide')];
 let cur=0, sound=true, actx=null;
 
 /* 自适应缩放 */
-function fit(){const s=Math.min(innerWidth/1600,innerHeight/900);stage.style.transformOrigin='50% 50%';stage.style.transform=`translate(-50%,-50%) scale(${s})`}
-addEventListener('resize',fit);fit();
+function fit(){
+  const height=window.visualViewport?visualViewport.height:innerHeight;
+  document.documentElement.style.setProperty('--app-height',height+'px');
+  if(compact.matches){stage.style.transform='none';return}
+  const s=Math.min(document.documentElement.clientWidth/1600,innerHeight/900);
+  stage.style.transformOrigin='50% 50%';stage.style.transform=`translate(-50%,-50%) scale(${s})`;
+}
+addEventListener('resize',fit);
+compact.addEventListener('change',fit);
+if(window.visualViewport)visualViewport.addEventListener('resize',fit);
+fit();
 
 /* 字母跳跳 */
 document.querySelectorAll('.bounce-text').forEach(el=>{el.innerHTML=[...el.textContent].map((c,i)=>`<span class="ch" style="--i:${i}">${c}</span>`).join('')});
@@ -1005,11 +1210,11 @@ function say(id){
 addEventListener('pointerdown',()=>{if(sound)voiceContext()},{passive:true});
 
 /* 粒子 */
-function stagePt(el){const r=el.getBoundingClientRect(),sr=stage.getBoundingClientRect(),s=sr.width/1600;return{x:(r.left+r.width/2-sr.left)/s,y:(r.top+r.height/2-sr.top)/s}}
+function stagePt(el){const r=el.getBoundingClientRect(),sr=stage.getBoundingClientRect(),s=compact.matches?1:sr.width/1600;return{x:(r.left+r.width/2-sr.left)/s,y:(r.top+r.height/2-sr.top)/s}}
 function poof(el){const p=stagePt(el);poofSnd();for(let i=0;i<14;i++){const d=document.createElement('div');d.className='puff';const sz=30+Math.random()*40,a=Math.PI*2*i/14,r=120+Math.random()*80;
   d.style.cssText=`width:${sz}px;height:${sz}px;left:${p.x-sz/2}px;top:${p.y-sz/2}px;--dx:${Math.cos(a)*r}px;--dy:${Math.sin(a)*r}px`;stage.appendChild(d);setTimeout(()=>d.remove(),950)}}
 function confetti(){win();const cs=['#e63b2e','#ffb703','#2f7de1','#3fb07a','#ff6fa5','#7c4dff'];for(let i=0;i<120;i++){const d=document.createElement('div');d.className='conf';
-  d.style.cssText=`left:${Math.random()*1600}px;background:${cs[i%6]};animation-duration:${2.5+Math.random()*2.5}s;animation-delay:${Math.random()*1.2}s;border-radius:${Math.random()>.5?'50%':'4px'}`;stage.appendChild(d);setTimeout(()=>d.remove(),6500)}}
+  d.style.cssText=`left:${Math.random()*(compact.matches?stage.clientWidth:1600)}px;background:${cs[i%6]};animation-duration:${2.5+Math.random()*2.5}s;animation-delay:${Math.random()*1.2}s;border-radius:${Math.random()>.5?'50%':'4px'}`;stage.appendChild(d);setTimeout(()=>d.remove(),6500)}}
 
 /* 翻页 */
 const ST=[['🐒','认识小猴'],['📚','拜师学艺'],['✨','七十二变'],['👀','火眼金睛'],['👻','小心妖怪'],['💛','紧箍咒'],['🏆','取到真经']];
@@ -1026,11 +1231,31 @@ function go(i,all){if(i<0||i>=slides.length)return;pageEpoch++;clearTimeout(cueT
   s.querySelectorAll('[data-enter]').forEach(e=>e!==s&&hooks[e.dataset.enter]&&hooks[e.dataset.enter](e));
   if(!back&&i>0&&!s.classList.contains('s-night')){const f=document.getElementById('flyer');f.classList.remove('go');void f.offsetWidth;f.classList.add('go');tone(400,900,.4,'sine',.08)}
   if(all)stepsOf(s).forEach(e=>e.dataset.on&&hooks[e.dataset.on]&&hooks[e.dataset.on](e));
-  updNotes()}
-function next(){const s=slides[cur];if(s.dataset.gate&&gates[s.dataset.gate]&&gates[s.dataset.gate]())return;const h=stepsOf(s).filter(e=>!e.classList.contains('shown'));
-  if(h.length){const n=h[0].dataset.step;h.filter(e=>e.dataset.step===n).forEach(e=>{e.classList.add('shown');if(e.hasAttribute('data-poof'))setTimeout(()=>poof(e),80);else blip();if(e.dataset.on&&hooks[e.dataset.on])hooks[e.dataset.on](e);if(e.dataset.say)queueSay(e.dataset.say,300)})}
+  s.scrollTop=0;updNotes();updControls()}
+function next(){const s=slides[cur];if(s.dataset.gate&&gates[s.dataset.gate]&&gates[s.dataset.gate]()){updControls();return}const h=stepsOf(s).filter(e=>!e.classList.contains('shown'));
+  if(h.length){const n=h[0].dataset.step;h.filter(e=>e.dataset.step===n).forEach(e=>{e.classList.add('shown');if(e.hasAttribute('data-poof'))setTimeout(()=>poof(e),80);else blip();if(e.dataset.on&&hooks[e.dataset.on])hooks[e.dataset.on](e);if(e.dataset.say)queueSay(e.dataset.say,300)});if(compact.matches)h[0].scrollIntoView({block:'nearest'});updControls()}
   else go(cur+1)}
 const prev=()=>go(cur-1,true);
+function updControls(){
+  const s=slides[cur],hasSteps=stepsOf(s).some(e=>!e.classList.contains('shown'));
+  const summon=s.dataset.gate==='summon'&&!sum.done,mirror=s.dataset.gate==='mirror'&&mir.i<MODES.length-1;
+  bPrev.disabled=cur===0;bNext.disabled=cur===slides.length-1&&!hasSteps;
+  bNext.querySelector('.mobile-label').textContent=summon?'充能 +25%':mirror?'变！ →':hasSteps?'下一步 →':cur===slides.length-1?'课程结束':'下一页 →';
+  document.getElementById('pageCount').textContent=`${cur+1} / ${slides.length}`;
+}
+// 只接管空白区域的横向滑动，保留按钮、找错画面和纵向滚动的原生触控。
+let swipe=null;
+stage.addEventListener('touchstart',e=>{
+  swipe=null;
+  if(!compact.matches||e.touches.length!==1||e.target.closest('button,a,input,select,.sc,.hw,#bugSvg,[role="button"]'))return;
+  const t=e.touches[0];swipe={x:t.clientX,y:t.clientY,time:performance.now()};
+},{passive:true});
+stage.addEventListener('touchend',e=>{
+  const start=swipe;swipe=null;if(!start||e.touches.length||!e.changedTouches.length)return;
+  const t=e.changedTouches[0],dx=t.clientX-start.x,dy=t.clientY-start.y;
+  if(performance.now()-start.time<800&&Math.abs(dx)>65&&Math.abs(dx)>Math.abs(dy)*1.8){if(dx<0)next();else prev()}
+},{passive:true});
+stage.addEventListener('touchcancel',()=>swipe=null,{passive:true});
 
 addEventListener('keydown',e=>{
   if(sound)voiceContext();
@@ -1065,10 +1290,12 @@ fullscreenToggle.onclick=full;
 document.addEventListener('fullscreenchange',syncFullscreen);
 document.addEventListener('webkitfullscreenchange',syncFullscreen);
 syncFullscreen();
+// iPhone Safari 等未提供页面全屏能力时，收起无效的全屏入口。
+if(!document.documentElement.requestFullscreen&&!document.documentElement.webkitRequestFullscreen){fullscreenToggle.hidden=true;bFull.hidden=true}
 const notes=document.getElementById('notes');
 function updNotes(){notes.textContent=`第 ${cur+1} / ${slides.length} 页\n`+(slides[cur].dataset.notes||'')}
-function toggleNotes(){notes.classList.toggle('show');updNotes()}
-function toggleSound(){sound=!sound;document.getElementById('bSound').textContent=sound?'🔊 声音 (M)':'🔇 静音 (M)';if(!sound){clearTimeout(cueTimer);cueTimer=null;stopVoice()}}
+function toggleNotes(){const showing=notes.classList.toggle('show');bNotes.setAttribute('aria-pressed',String(showing));bNotes.setAttribute('aria-label',showing?'隐藏讲稿':'显示讲稿');updNotes()}
+function toggleSound(){sound=!sound;bSound.querySelector('.control-icon').textContent=sound?'🔊':'🔇';bSound.querySelector('.control-label').textContent=sound?' 声音 (M)':' 静音 (M)';bSound.setAttribute('aria-label',sound?'关闭声音':'开启声音');bSound.setAttribute('aria-pressed',String(sound));if(!sound){clearTimeout(cueTimer);cueTimer=null;stopVoice()}}
 bPrev.onclick=prev;bNext.onclick=next;bFull.onclick=full;bNotes.onclick=toggleNotes;bSound.onclick=toggleSound;
 
 /* ===== 开场：星空 / 麦克风 / 摄像头 ===== */
@@ -1085,14 +1312,14 @@ function stopCam(){if(camStream){camStream.getTracks().forEach(t=>t.stop());camS
 const talking=()=>!!(fileVoice||voiceNode||(window.speechSynthesis&&speechSynthesis.speaking));
 document.getElementById('prepBtn').onclick=async()=>{const st=document.getElementById('prepSt');st.textContent='检查中……';
   const m=await initMic(),c=await startCam();stopCam();
-  st.textContent=`麦克风 ${m?'✅':'❌'}　摄像头 ${c?'✅':'❌'}`+(m&&c?'　准备好了！':'　（不可用也能上课，用 → 键代替）')};
+  st.textContent=`麦克风 ${m?'✅':'❌'}　摄像头 ${c?'✅':'❌'}`+(m&&c?'　准备好了！':'　（也可以用翻页按钮继续上课）')};
 
 /* 大声召唤 */
 const sumSlide=document.querySelector('[data-gate="summon"]'),sumBox=document.getElementById('sumBox'),bars=[...document.querySelectorAll('#micBars i')];
 const sum={e:0,done:false,half:false,amb:.01,last:0,raf:0};
 function setE(){sumSlide.style.setProperty('--e',sum.e.toFixed(3));document.getElementById('epct').textContent=Math.round(sum.e*100)+'%'}
 function bumpE(d){const old=sum.e;sum.e=Math.min(1,sum.e+d);if(Math.floor(sum.e*10)>Math.floor(old*10))tone(300+sum.e*900,330+sum.e*950,.15,'sine',.08);
-  setE();if(!sum.half&&sum.e>=.5){sum.half=true;say('summon-half')}if(sum.e>=1)summonFinish()}
+  setE();if(!sum.half&&sum.e>=.5){sum.half=true;say('summon-half')}if(sum.e>=1)summonFinish();updControls()}
 function summonFinish(){if(sum.done)return;sum.done=true;cancelAnimationFrame(sum.raf);sumBox.style.transform='';sumSlide.classList.add('done');
   tone(200,1600,.8,'sawtooth',.06);queueSay('summon-done',800);setTimeout(confetti,800)}
 function sumLoop(t){if(!sumSlide.classList.contains('active')||sum.done)return;const dt=Math.min(.1,(t-sum.last)/1000);sum.last=t;
@@ -1112,7 +1339,7 @@ function setMode(i){mir.i=i;const [k,name]=MODES[i];mirror.className='mirror m-'
   document.getElementById('mstep').textContent=`${i+1}/${MODES.length}`;if(i>0)poof(l);
   if(k==='freeze'){const v=mview.querySelector('video');if(v&&v.videoWidth){fcv.width=v.videoWidth;fcv.height=v.videoHeight;const g=fcv.getContext('2d');g.setTransform(-1,0,0,1,fcv.width,0);g.drawImage(v,0,0)}
     tone(1400,300,.5,'triangle',.12);say('mirror-freeze')}
-  if(k==='clone')say('mirror-clone')}
+  if(k==='clone')say('mirror-clone');updControls()}
 function mirLoop(t){if(!mirSlide.classList.contains('active'))return;const lv=talking()?0:micLevel();
   if(lv>.2&&t-mir.last>1800&&mir.i<MODES.length-1){mir.last=t;setMode(mir.i+1)}mir.raf=requestAnimationFrame(mirLoop)}
 hooks.mirror=async()=>{mir.nocam=false;setMode(0);mview.innerHTML='';const ok=await startCam();if(!mirSlide.classList.contains('active')){stopCam();return}
@@ -1148,18 +1375,20 @@ function scene(){let s=`<use href="#bg-${pick.where}" width="800" height="450"/>
   if(pick.what==='kite')ch+=`<line x1="470" y1="350" x2="640" y2="140" stroke="#555" stroke-width="2"/><g class="kite"><polygon points="640,40 690,95 640,150 590,95" fill="#ff6fa5" stroke="#e63b2e" stroke-width="4"/><line x1="640" y1="40" x2="640" y2="150" stroke="#e63b2e" stroke-width="3"/><line x1="590" y1="95" x2="690" y2="95" stroke="#e63b2e" stroke-width="3"/><path d="M640 150 q-20 20 0 40 q20 20 0 40" stroke="#ffb703" stroke-width="5" fill="none"/></g>`;
   return `<svg viewBox="0 0 800 450">${s}${ch}</svg>`}
 document.getElementById('paintBtn').onclick=e=>{queueSay('paint-done',2500);const cv=document.getElementById('canvas');poof(e.currentTarget);cv.classList.remove('painting');
-  cv.innerHTML=scene()+'<div class="brush">🖌️</div>';void cv.offsetWidth;cv.classList.add('painting');document.getElementById('paintCap').textContent='AI小猴正在画画……';
+  cv.innerHTML=scene()+'<div class="brush">🖌️</div>';void cv.offsetWidth;cv.classList.add('painting');document.getElementById('paintCap').textContent='AI小猴正在画画……';if(compact.matches)cv.scrollIntoView({block:'center',behavior:'smooth'});
   setTimeout(()=>{document.getElementById('paintCap').textContent=`🎉 ${names[pick.who]}${names[pick.where]}${names[pick.what]}！`;win()},2500)};
 
 /* 第7页：讲故事 */
 const story=[['从前，天坛里住着一只小白鸽，名字叫咕咕。',[330,40]],['有一天，咕咕飞呀飞，飞进了胡同里，找不到家了！',[40,170]],['卖冰糖葫芦的爷爷说：「往圆圆的蓝屋顶飞！」',[160,90]],['咕咕看见了天坛，开开心心地回家啦！',[330,40]]];
 let storyRun=0;
-const dove=document.getElementById('dove');dove.style.transform='translate(330px,40px)';
+const dove=document.getElementById('dove');
+function moveDove(x,y){dove.style.transform=`translate(${x}px,${y}px)`;dove.style.setProperty('--dove-x',(x/7.2)+'cqw');dove.style.setProperty('--dove-y',(y/7.2)+'cqw')}
+moveDove(330,40);
 document.getElementById('storyBtn').onclick=async()=>{
   const run=++storyRun,box=document.getElementById('storyText');box.innerHTML='';stopVoice();
   for(const [index,[t,[x,y]]] of story.entries()){
     if(run!==storyRun)return;
-    const p=document.createElement('p');box.appendChild(p);dove.style.transform=`translate(${x}px,${y}px)`;
+    const p=document.createElement('p');box.appendChild(p);moveDove(x,y);
     const id='story-'+String(index+1).padStart(2,'0'),playing=say(id);
     const delay=voiceClips[id]?voiceClips[id].duration*1000/[...t].length:150;
     for(const c of t){
@@ -1197,7 +1426,7 @@ document.getElementById('scanBtn').onclick=()=>{
     if(run!==scanRun||!a.closest('.slide').classList.contains('active'))return;
     a.classList.add('found');const o=objs[key];
     r.innerHTML=`我看出来了，这是<br><b>${o.name}</b><br>${o.fact}`;
-    win();say('scan-'+key);
+    win();say('scan-'+key);if(compact.matches)r.scrollIntoView({block:'nearest',behavior:'smooth'});
   },1850);
 };
 
